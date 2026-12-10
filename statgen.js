@@ -126,7 +126,7 @@ function displayPercent() {
     document.frn.dodge.value=bdsesh;
     document.frn.sneak.value=bdsesh;
     document.frn.escape.value=bdsesh;
-    document.frn.steal.value=bdsesh;
+    document.frn.intuition.value=45+2*per+1.25*inte;
     document.frn.hide.value=bdsesh;
     document.frn.attack.value=45+2*dex+1.25*wil;
     document.frn.missile.value=45+2*per+1.25*dex;
