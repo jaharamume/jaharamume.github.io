@@ -20,7 +20,6 @@ var statCosts        = new Array(55, 45, 36, 28, 21, 15, 10,  6,  3, 1, 0);
 var statValues       = new Array(18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8);
 var typeStats        = new Array("Str:", "Int:", "Wis:", "Dex:", "Con:", "Wil:", "Per:");
 var ageBrackets      = new Array(0, 18, 24, 32, 40, 50, 65, 90);
-var partialReroll    = false;
 var currentSelect    = "oldTmpStats";
 
 //////////////// SUBRUTINES AFTER THIS LINE ////////////////////
@@ -240,9 +239,7 @@ function alter(column, stat) {
         var tmpStats = col.stats;
         var newCost = statsCost(tmpStats) - statCost(tmpStats[stat - 1]) + statCost(newStat);
         if (newCost <= maxPoints) {
-            if (!partialReroll) {
-                tmpStats[stat - 1] = newStat;
-            }
+            tmpStats[stat - 1] = newStat;
         }
     }
     updateDisplay();
@@ -254,9 +251,7 @@ function inc(column, stat) {
     if (tmpStats[stat - 1] < maxValue) {
         var newCost = statsCost(tmpStats) - statCost(tmpStats[stat - 1]) + statCost(tmpStats[stat - 1] + 1);
         if (newCost <= maxPoints) {
-            if (!partialReroll) {
-                tmpStats[stat - 1]++;
-            }
+            tmpStats[stat - 1]++;
         }
     }
     updateDisplay();
