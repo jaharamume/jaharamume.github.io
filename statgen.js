@@ -347,7 +347,75 @@ function addStatsToListT(column) {
         if (i != 6) tmp += sum + " ";
         else tmp += sum + ".";
     }
-    document.statForm.statListT.value = tmp + "  (" + col.race + ")\n" + document.statForm.statListT.value;
+    document.statForm.statListT.value = tmp + "  (" + col.race + ")\r\n" + document.statForm.statListT.value;
+}
+
+
+function select_area() {
+    document.StatFilter.user_text.select();
+}
+
+function parseImportedStats(text) {
+    var parsed = {};
+    var re = /(str|int|wis|dex|con|wil|per)\s*:?\s*(\d+)/gi;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+        parsed[m[1].toLowerCase()] = parseInt(m[2], 10);
+    }
+    return parsed;
+}
+
+function updateBaseStats() {
+    var form = document.StatFilter;
+    var race = form.filter_race.value;
+    var age = form.filter_age.value;
+    var rMods = raceModsFor(race);
+    var aMods = ageModsFor(age);
+    form.filterAgeRange.value = ageRangeLabel(age, lifeRangeFor(race));
+    var labels = ["str", "int", "wis", "dex", "con", "wil", "per"];
+    for (var i = 0; i < 7; i++) {
+        var input = parseInt(form["filter_stat" + (i + 1)].value, 10);
+        form["base_stat" + (i + 1)].value = isNaN(input) ? "" : input - rMods[i] - aMods[i];
+    }
+}
+
+function validate_user_text() {
+    var form = document.StatFilter;
+    var parsed = parseImportedStats(form.user_text.value);
+    var labels = ["filter_stat1", "filter_stat2", "filter_stat3", "filter_stat4", "filter_stat5", "filter_stat6", "filter_stat7"];
+    var keys = ["str", "int", "wis", "dex", "con", "wil", "per"];
+    for (var i = 0; i < 7; i++) {
+        form[labels[i]].value = parsed[keys[i]] !== undefined ? parsed[keys[i]] : "";
+    }
+    updateBaseStats();
+}
+
+function filterRace() {
+    updateBaseStats();
+}
+
+function filterAge() {
+    updateBaseStats();
+}
+
+function Report() {
+    var form = document.StatFilter;
+    var race = form.filter_race.value;
+    var age = form.filter_age.value;
+    var changed = false;
+    for (var i = 0; i < 7; i++) {
+        var base = parseInt(form["base_stat" + (i + 1)].value, 10);
+        if (!isNaN(base)) {
+            columns.new.stats[i] = base;
+            changed = true;
+        }
+    }
+    if (!changed) return;
+    changeRace(race, 'new');
+    document.statForm.new_race.value = race;
+    changeAge(age, 'new');
+    document.statForm.new_age.value = age;
+    updateDisplay();
 }
 
 //////////////// NO MORE JAVASCRIPT!!! //////////////////////////-->

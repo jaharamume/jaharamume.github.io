@@ -70,147 +70,112 @@ td {  font-family: Verdana; font-size: 13px}
           <TD VALIGN="top">
             <H2>&nbsp;</H2>
             <FORM NAME="StatFilter">
-              <CENTER>
-                <TABLE WIDTH="0" BORDER="1" CELLSPACING="0" CELLPADDING="5">
-                  <TR>
-                    <TD COLSPAN="4"><FONT SIZE="2"><B>Stat Filter</B></FONT></TD>
-                  </TR>
-                  <TR>
-                    <TD><B><FONT SIZE="1">Input</FONT></B></TD>
-                    <TD COLSPAN="3">
-                      <INPUT TYPE="TEXT" SIZE="60" NAME="user_text" STYLE="border:2 solid #808080; font-family:verdana,arial,helvetica; font-weight:normal; font-size:10pt" ONCLICK="select_area()" VALUE="Paste stats into here!">
-                      <INPUT TYPE="button" VALUE="Submit" ONCLICK="validate_user_text();" NAME="button6">
-                    </TD>
-                  </TR>
-                  <TR>
-                    <TD ROWSPAN="2"><B><FONT SIZE="1">Input Stats </FONT></B></TD>
-                    <TD ROWSPAN="2">
-                      <TABLE WIDTH="0" BORDER="0" CELLSPACING="0" CELLPADDING="5">
-                        <TR>
-				<TD><B>Str</B></TD>
-				<TD><B>Int</B></TD>
-				<TD><B>Wis</B></TD>
-				<TD><B>Dex</B></TD>
-				<TD><B>Con</B></TD>
-				<TD><B>Wil</B></TD>
-				<TD><B>Per</B></TD>
-                        </TR>
-                        <TR>
-                          <TD>
-                            <INPUT  NAME=filter_stat1 SIZE=2>
-                          </TD>
-                          <TD>
-                            <INPUT  NAME=filter_stat2 SIZE=2>
-                          </TD>
-                          <TD>
-                            <INPUT  NAME=filter_stat3 SIZE=2>
-                          </TD>
-                          <TD>
-                            <INPUT  NAME=filter_stat4 SIZE=2>
-                          </TD>
-                          <TD>
-                            <INPUT  NAME=filter_stat5 SIZE=2>
-                          </TD>
-                          <TD>
-                            <INPUT  NAME=filter_stat6 SIZE=2>
-                          </TD>
-                          <TD>
-                            <INPUT  NAME=filter_stat7 SIZE=2>
-                          </TD>
-                        </TR>
-                      </TABLE>
-                    </TD>
-                    <TD><B><FONT SIZE="1">Race:</FONT></B></TD>
-                    <TD>
-                      <SELECT NAME=filter_race ONCHANGE="filterRace(this.options[this.selectedIndex].value);">
-                        <OPTION VALUE="Man" selected>Man</OPTION>
-                        <OPTION VALUE="Dunadan">Man (Dunadan)</OPTION>
-                        <OPTION VALUE="Noldo">Elf (Noldorin)</OPTION>
-                        <OPTION VALUE="Sinda">Elf (Sinda)</OPTION>
-                        <OPTION VALUE="Silvan">Elf (Silvan)</OPTION>
-                        <OPTION VALUE="Half-Elf">Half-Elf </OPTION>
-                        <OPTION VALUE="Dwarf">Dwarf </OPTION>
-                        <OPTION VALUE="Hobbit">Hobbit </OPTION>
-                        <OPTION VALUE="Orc">Orc </OPTION>
-                        <OPTION VALUE="Troll">Troll</OPTION>
-                        <OPTION VALUE="BN">Black Numenorean</OPTION>
-                      </SELECT>
-                    </TD>
-                  </TR>
-                  <TR>
-                    <TD><B><FONT SIZE="1">Age:</FONT></B></TD>
-                    <TD>
-                      <SELECT NAME=filter_age ONCHANGE="filterAge(this.options[this.selectedIndex].value);">
-                        <OPTION VALUE="0" selected>No age modifier</OPTION>
-                        <OPTION VALUE="1">1st age</OPTION>
-                        <OPTION VALUE="2">2nd age</OPTION>
-                        <OPTION VALUE="3">3rd age</OPTION>
-                        <OPTION VALUE="4">4th age</OPTION>
-                        <OPTION VALUE="5">5th age</OPTION>
-                        <OPTION VALUE="6">6th age</OPTION>
-                        <OPTION VALUE="7">7th age</OPTION>
-                      </SELECT>
-                      <BR>
-                      <INPUT TYPE=text NAME=filterAgeRange SIZE=9 VALUE="x1">
-                    </TD>
-                  </TR>
-                  <TR>
-                    <TD ROWSPAN="2"><B><FONT SIZE="1">Base Stats </FONT></B></TD>
-                    <TD>
-                      <TABLE WIDTH="0" BORDER="0" CELLSPACING="0" CELLPADDING="5">
-                        <TR>
-				<TD><B>Str</B></TD>
-				<TD><B>Int</B></TD>
-				<TD><B>Wis</B></TD>
-				<TD><B>Dex</B></TD>
-				<TD><B>Con</B></TD>
-				<TD><B>Wil</B></TD>
-				<TD><B>Per</B></TD>
-                        </TR>
-                        <TR>
-                          <TD>
-                            <INPUT  NAME=base_stat1 SIZE=2>
-                          </TD>
-                          <TD>
-                            <INPUT  NAME=base_stat2 SIZE=2>
-                          </TD>
-                          <TD>
-                            <INPUT  NAME=base_stat3 SIZE=2>
-                          </TD>
-                          <TD>
-                            <INPUT  NAME=base_stat4 SIZE=2>
-                          </TD>
-                          <TD>
-                            <INPUT  NAME=base_stat5 SIZE=2>
-                          </TD>
-                          <TD>
-                            <INPUT  NAME=base_stat6 SIZE=2>
-                          </TD>
-                          <TD>
-                            <INPUT  NAME=base_stat7 SIZE=2>
-                          </TD>
-                        </TR>
-                      </TABLE>
-                    </TD>
-                    <TD COLSPAN="2" VALIGN="TOP" ROWSPAN="2">
-                      <P><FONT  SIZE="1"><B>Info:</B> The Stat Filter includes 
-                        the ability for someone to paste their current character's 
-                        stats into it and then find out their base stats by changing 
-                        the race and age boxes to what the character is set at. 
-                        These base stats can then be sent to the Stat Generator 
-                        by clicking on the 'Submit to Stat Generator' button.</FONT></P>
-                    </TD>
-                  </TR>
-                  <TR>
-                    <TD>
-                      <INPUT TYPE="button" VALUE="Submit to Stat Generator" ONCLICK="Report();" NAME="button">
-                    </TD>
-                  </TR>
-                </TABLE>
-                <P>&nbsp;</P>
-              </CENTER>
-            </FORM>
-            <!--END FORM-->
+            <TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" ALIGN="center">
+              <TBODY>
+              <TR>
+                <TD COLSPAN="2" ALIGN="center" BGCOLOR=#cccccc><B>Stat Filter</B></TD>
+              </TR>
+              <TR>
+                <TD BGCOLOR=#000000 COLSPAN="2"><IMG BORDER=0 HEIGHT=2 SRC="pix.gif" WIDTH=2></TD>
+              </TR>
+              <TR ALIGN=middle BGCOLOR=#eeeeee>
+                <TD><B><FONT SIZE="1">Input</FONT></B></TD>
+                <TD ALIGN=middle>
+                  <INPUT TYPE="TEXT" SIZE="40" NAME="user_text" STYLE="border:2 solid #808080; font-family:verdana,arial,helvetica; font-weight:normal; font-size:10pt" ONCLICK="select_area()" VALUE="Paste stats into here!">
+                  <INPUT TYPE="button" VALUE="Submit" ONCLICK="validate_user_text();" NAME="button6">
+                </TD>
+              </TR>
+              <TR ALIGN=middle BGCOLOR=#eeeeee>
+                <TD><B><FONT SIZE="1">Input Stats</FONT></B></TD>
+                <TD ALIGN=middle>
+                  <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="5">
+                    <TR>
+                      <TD><B>Str</B></TD><TD><B>Int</B></TD><TD><B>Wis</B></TD><TD><B>Dex</B></TD><TD><B>Con</B></TD><TD><B>Wil</B></TD><TD><B>Per</B></TD>
+                    </TR>
+                    <TR>
+                      <TD><INPUT NAME=filter_stat1 SIZE=2></TD>
+                      <TD><INPUT NAME=filter_stat2 SIZE=2></TD>
+                      <TD><INPUT NAME=filter_stat3 SIZE=2></TD>
+                      <TD><INPUT NAME=filter_stat4 SIZE=2></TD>
+                      <TD><INPUT NAME=filter_stat5 SIZE=2></TD>
+                      <TD><INPUT NAME=filter_stat6 SIZE=2></TD>
+                      <TD><INPUT NAME=filter_stat7 SIZE=2></TD>
+                    </TR>
+                  </TABLE>
+                </TD>
+              </TR>
+              <TR ALIGN=middle BGCOLOR=#cccccc>
+                <TD><B><FONT SIZE="1">Race</FONT></B></TD>
+                <TD ALIGN=middle>
+                  <SELECT NAME=filter_race ONCHANGE="filterRace();">
+                    <OPTION VALUE="Man" selected>Man</OPTION>
+                    <OPTION VALUE="Dunadan">Man (Dunadan)</OPTION>
+                    <OPTION VALUE="Noldo">Elf (Noldorin)</OPTION>
+                    <OPTION VALUE="Sinda">Elf (Sinda)</OPTION>
+                    <OPTION VALUE="Silvan">Elf (Silvan)</OPTION>
+                    <OPTION VALUE="Half-Elf">Half-Elf </OPTION>
+                    <OPTION VALUE="Dwarf">Dwarf </OPTION>
+                    <OPTION VALUE="Hobbit">Hobbit </OPTION>
+                    <OPTION VALUE="Orc">Orc </OPTION>
+                    <OPTION VALUE="Troll">Troll</OPTION>
+                    <OPTION VALUE="BN">Black Numenorean</OPTION>
+                  </SELECT>
+                </TD>
+              </TR>
+              <TR ALIGN=middle BGCOLOR=#cccccc>
+                <TD><B><FONT SIZE="1">Age</FONT></B></TD>
+                <TD ALIGN=middle>
+                  <SELECT NAME=filter_age ONCHANGE="filterAge();">
+                    <OPTION VALUE="0" selected>No age modifier</OPTION>
+                    <OPTION VALUE="1">1st age</OPTION>
+                    <OPTION VALUE="2">2nd age</OPTION>
+                    <OPTION VALUE="3">3rd age</OPTION>
+                    <OPTION VALUE="4">4th age</OPTION>
+                    <OPTION VALUE="5">5th age</OPTION>
+                    <OPTION VALUE="6">6th age</OPTION>
+                    <OPTION VALUE="7">7th age</OPTION>
+                  </SELECT>
+                  <BR>
+                  <INPUT TYPE=text NAME=filterAgeRange SIZE=9 VALUE="x1">
+                </TD>
+              </TR>
+              <TR>
+                <TD BGCOLOR=#000000 COLSPAN="2"><IMG BORDER=0 HEIGHT=2 SRC="pix.gif" WIDTH=2></TD>
+              </TR>
+              <TR ALIGN=middle BGCOLOR=#eeeeee>
+                <TD><B><FONT SIZE="1">Base Stats</FONT></B></TD>
+                <TD ALIGN=middle>
+                  <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="5">
+                    <TR>
+                      <TD><B>Str</B></TD><TD><B>Int</B></TD><TD><B>Wis</B></TD><TD><B>Dex</B></TD><TD><B>Con</B></TD><TD><B>Wil</B></TD><TD><B>Per</B></TD>
+                    </TR>
+                    <TR>
+                      <TD><INPUT NAME=base_stat1 SIZE=2></TD>
+                      <TD><INPUT NAME=base_stat2 SIZE=2></TD>
+                      <TD><INPUT NAME=base_stat3 SIZE=2></TD>
+                      <TD><INPUT NAME=base_stat4 SIZE=2></TD>
+                      <TD><INPUT NAME=base_stat5 SIZE=2></TD>
+                      <TD><INPUT NAME=base_stat6 SIZE=2></TD>
+                      <TD><INPUT NAME=base_stat7 SIZE=2></TD>
+                    </TR>
+                  </TABLE>
+                </TD>
+              </TR>
+              <TR ALIGN=middle BGCOLOR=#eeeeee>
+                <TD></TD>
+                <TD ALIGN=center>
+                  <INPUT TYPE="button" VALUE="Submit to Stat Generator" ONCLICK="Report();" NAME="button">
+                </TD>
+              </TR>
+              </TBODY>
+            </TABLE>
+            <P><FONT SIZE="1"><B>Info:</B> The Stat Filter includes the ability to
+            paste your current character's stats into the <I>Input</I> box and
+            find out your base stats by changing the race and age boxes to what
+            the character is set at. The base stats can then be sent to the Stat
+            Generator by clicking on the <I>Submit to Stat Generator</I> button.</FONT></P>
+          </FORM>
+          <!--END FORM-->
         <TR> 
           <TD HEIGHT=45 VALIGN=top> 
             <FORM NAME=statForm>
